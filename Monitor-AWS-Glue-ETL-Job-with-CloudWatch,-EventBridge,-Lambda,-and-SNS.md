@@ -51,8 +51,6 @@ AWS SNS (Simple Notification Service) is a fully managed, publish/subscribe (Pub
 SNS Topic is a logical access point, communication channel, and message broker within AWS Simple Notification Service (SNS).
 * It acts as a central intermediary that decouples message senders (Publishers) from message receivers (Subscribers).
 
-<img alt="image" src="https://github.com/user-attachments/assets/8b9734af-5b64-4d32-9e69-65221ceb9aca" />
-
 ## SNS Subscription
 
 SNS Subscription is the exact connection binding an AWS SNS Topic to a specific destination endpoint. While the Topic acts as the channel publishing events, the Subscription defines who gets the message, how it gets delivered (the protocol), and what conditions must be met.
@@ -268,6 +266,5 @@ IAM > Roles > dev-glue-alerts-lambda-role > Permissions > Attach policies > dev-
 
 ## Run Glue ETL job and check email notification
 
-<img alt="image" src="https://github.com/user-attachments/assets/14eb7f7b-2649-4cc5-acf6-0b78c5d9ad61" />
 
 
