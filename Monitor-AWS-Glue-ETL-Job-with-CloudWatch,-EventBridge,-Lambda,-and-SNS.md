@@ -85,7 +85,7 @@ IAM Policy is a JSON document that explicitly defines permissions—specifying w
 ## Create Glue ETL job
 
 AWS Glue > ETL Jobs > Visual ETL > ETL-DEV
-
+```py
 > import sys
 > import datetime
 > import boto3
@@ -96,7 +96,7 @@ AWS Glue > ETL Jobs > Visual ETL > ETL-DEV
 > print(f"Starting test dummy job: {job_name}")
 > print(f"Execution timestamp: {datetime.datetime.now(datetime.timezone.utc)}")
 > print("--------------------------------------------------")
-
+```
 ## Create EventBridge rule and pattern
 
 **Create rule**
@@ -114,7 +114,7 @@ Amazon EventBridge > Event buses > default > Rule: dev-glue-alerts-eb-rule
 **Create event pattern**
 
 Amazon EventBridge > Event buses > default > Rule: dev-glue-alerts-eb-rule > Event pattern
-
+```json
 > {
 >   "detail": {
 >     "jobName": ["ETL-DEV"],
@@ -123,7 +123,7 @@ Amazon EventBridge > Event buses > default > Rule: dev-glue-alerts-eb-rule > Eve
 >   "detail-type": ["Glue Job State Change"],
 >   "source": ["aws.glue"]
 > }
-
+```
 ## Create Lambda event function
 
 **Create event function**
@@ -142,7 +142,7 @@ Lambda > Event Functions > dev-glue-alerts > Code > Runtime settings
 **Create Lambda handler**
 
 Lambda > Event Functions > dev-glue-alerts > Code > lambda_function.py
-
+```py
 > def lambda_handler(event: dict, context) -> dict:
 >   logger.info("Event received: %s", json.dumps(event))
 
@@ -170,7 +170,7 @@ Lambda > Event Functions > dev-glue-alerts > Code > lambda_function.py
 >   _publish_sns(job_name, run_id, state, started_on, error_msg)
 
 >   return {"statusCode": 200, "body": "Notifications dispatched"}
-
+```
 **Create trigger**
 
 Lambda > Event Functions > dev-glue-alerts > Configuration > Triggers > Trigger
@@ -222,7 +222,7 @@ IAM > Roles > dev-glue-alerts-lambda-role
 **Create IAM policy**
 
 IAM > Policies > dev-glue-alerts-lambda-policy
-
+```json
 > {
 >     "Statement": [
 >         {
@@ -259,7 +259,7 @@ IAM > Policies > dev-glue-alerts-lambda-policy
 >     ],
 >     "Version": "2012-10-17"
 > }
-
+```
 **Attach policy to role**
 
 IAM > Roles > dev-glue-alerts-lambda-role > Permissions > Attach policies > dev-glue-alerts-lambda-policy
