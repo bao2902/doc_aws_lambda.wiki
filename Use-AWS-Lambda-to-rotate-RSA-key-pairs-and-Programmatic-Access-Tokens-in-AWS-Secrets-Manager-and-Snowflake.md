@@ -1,4 +1,6 @@
 
+# Use AWS Lambda to rotate RSA key pairs and Programmatic Access Tokens in AWS Secrets Manager and Snowflake
+
 ## Function Structure
 
 ```text
@@ -53,7 +55,7 @@ AWS Lambda Snowflake Rotation Handler
     └── _try_snowflake_connect(...) — Issues a test `SELECT 1` query to verify credentials non-blockingly.
 ```
 
-## AWS Lambda function
+## AWS Secrets Manager
 
 AWS Secrets Manager > Secrets > /dev/product_1/sub_product_1/snowflake_secrets_shared > Rotation
 
@@ -63,6 +65,8 @@ Rotation configuration
 * Last rotated date (UTC): Fri, October 9, 2026 at 01:12:59 UTC
 * Next rotation date (UTC): Mon, November 23, 2026 at 02:59:59 UTC
 * Lambda rotation function: snowflake-credentials-rotator-nonprod-lambda
+
+## AWS Lambda function
 
 Lambda > Event Functions > snowflake-credentials-rotator-nonprod-lambda > Code > lambda_function.py
 
@@ -673,8 +677,6 @@ def _validate_post_rotation(
         status, {k: 'PASS' if v else 'FAIL' for k, v in results.items()},
     )
 ```
-
-## Explaination
 
 This Python code is an AWS Lambda function designed to automatically rotate Snowflake credentials stored in AWS Secrets Manager. It handles zero-downtime rotation for two authentication methods simultaneously: RSA key pairs and Programmatic Access Tokens (PATs).
 
