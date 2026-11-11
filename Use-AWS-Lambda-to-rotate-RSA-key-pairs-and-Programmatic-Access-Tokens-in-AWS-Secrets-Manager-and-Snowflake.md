@@ -5,6 +5,16 @@
 
 # Concepts
 
+## RSA key pair
+
+RSA key pair is a pair of cryptographically linked numbers used in asymmetric cryptography (also known as public-key cryptography). The pair consists of a Public Key and a Private Key.
+* Unlike symmetric key encryption—where the same secret key is used to both encrypt and decrypt data—RSA uses two distinct keys that perform complementary operations: mathematically, what one key encrypts, only the other key can decrypt.
+
+## Programmatic Access Token
+
+Programmatic Access Token (PAT) is a security credential used by automated scripts, applications, data pipelines, and third-party tools (such as PowerBI or Tableau) to authenticate to a system or API without using an interactive user password.
+* In modern enterprise architectures (including cloud platforms like Snowflake, GitHub, and GitLab), PATs serve as safer, app-specific replacements for traditional passwords when establishing non-interactive connections.
+
 ## SQL Injection (SQLi)
 
 **SQL Injection (SQLi)** is a cybersecurity vulnerability that occurs when untrusted user input is directly concatenated or combined into a database query string without proper sanitization or parameterization. This allows an attacker to manipulate the structure of the database query and execute arbitrary SQL commands.
