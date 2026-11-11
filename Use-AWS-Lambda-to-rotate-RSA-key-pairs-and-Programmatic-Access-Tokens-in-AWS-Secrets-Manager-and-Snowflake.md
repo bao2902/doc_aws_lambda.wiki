@@ -1,4 +1,57 @@
 
+# Architecture
+
+<img alt="image" src="https://github.com/user-attachments/assets/d0401f1b-5eb7-4bc4-83c0-cc6af1754636" />
+
+# Concepts
+
+## SQL Injection (SQLi)
+
+**SQL Injection (SQLi)** is a cybersecurity vulnerability that occurs when untrusted user input is directly concatenated or combined into a database query string without proper sanitization or parameterization. This allows an attacker to manipulate the structure of the database query and execute arbitrary SQL commands.
+
+---
+
+### 1. How SQL Injection Works
+
+When an application communicates with a database, it constructs SQL statements. If the application builds these statements by dynamically inserting user input (such as form inputs, URL parameters, or headers), an attacker can input database syntax (like single quotes `'`, comments `--`, or dynamic SQL keywords like `OR 1=1`) to break out of the intended query context.
+
+**Example Scenario: Vulnerable Login Form**
+
+Consider a backend query intended to authenticate users:
+
+```sql
+SELECT * FROM users WHERE username = 'USER_INPUT' AND password = 'USER_INPUT';
+
+```
+
+If a user enters standard input:
+
+* **Username:** `admin`
+* **Password:** `secret123`
+
+The executed query becomes:
+
+```sql
+SELECT * FROM users WHERE username = 'admin' AND password = 'secret123';
+
+```
+
+**The Attack**
+
+If an attacker enters the following payload into the username field:
+
+* **Username:** `admin' --`
+* **Password:** *(anything)*
+
+The query expands to:
+
+```sql
+SELECT * FROM users WHERE username = 'admin' --' AND password = '...';
+
+```
+
+Because `--` denotes a comment in SQL, everything after `admin'` is ignored. The database executes only `SELECT * FROM users WHERE username = 'admin'`, logging the attacker in as the admin user without verifying the password.
+
 # Use AWS Lambda to rotate RSA key pairs and Programmatic Access Tokens in AWS Secrets Manager and Snowflake
 
 ## Function Structure
